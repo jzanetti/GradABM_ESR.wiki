@@ -1,4 +1,4 @@
-# Graph Neural Network inputs
+# GradABM_ESR inputs
 
 ## Introduction
 
@@ -28,7 +28,7 @@ Here is a simple example of a graph neural network. Let’s say we have a graph 
     - the edge between **nodes 1** and **2** could have a feature vector of ``[0, 1]``, and
     - the edge between **nodes 2** and **3** could have a feature vector of [1, 0].
 
-## GNN inputs:
+## GradABM_ESR inputs:
 
 The graph inputs are written using ``cli/cli_input.py`` using the outputs from ``cli/cli_diary.py``, in the format as:
 
@@ -42,3 +42,5 @@ The graph inputs are written using ``cli/cli_input.py`` using the outputs from `
 where ``id_x`` and ``id_y`` represent the nodes interact with each other, and ``spec`` represents the venue type (as an ID) where the interaction happens. The lookup table for ``spec`` can be found in ``LOC_INDEX`` in ``input/__init__.py``. Corresponding to ``spec``, ``group`` represents the actual venue where the interaction happens.
 
 > Please be aware that for each individual (from ``cli_diary.py``), certain venue types, such as "supermarket" or "restaurant," may have multiple values associated with them (e.g., the individual may have the five nearest supermarkets). In such cases, "cli_input.py" will randomly choose one value from the available options.
+
+Note that the above is not the inputs for a graph neural network.
