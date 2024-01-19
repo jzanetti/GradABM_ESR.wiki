@@ -35,3 +35,14 @@ The configuration keys represent different types of agents (e.g., ``worker``, ``
 - ``time_ranges``: This represents the time window for the activity to occur. For instance, ``(7, 11)`` implies that the agent may engage in the activity between +7:00 and +11:00 of the day.
 
 ## Output:
+
+The output columns include the ``id`` representing the individual and their respective locations for each hour within the time span from T+0 to T+24. Here's an illustrative example:
+
+|            | 0          | 1          | 2          | 3          | 4          | 5          | 6          | ...       | 18         | 19         | 20         | 21         | 22         | 23         | id |
+|------------|------------|------------|------------|------------|------------|------------|------------|-----------|------------|------------|------------|------------|------------|------------|----|
+| 0          | household | household | household | household | household | household | household | ...       | household | household | restaurant | household | household | household | 0  |
+| 1          | household | household | household | household | household | household | restaurant | ...       | restaurant | household | household | household | household | household | 1  |
+| 2          | household | household | household | household | household | household | household | ...       | supermarket| household | household | household | household | household | 2  |
+| 3          | household | household | household | household | household | household | household | ...       | household | restaurant | household | household | supermarket| household | 3  |
+| 4          | household | household | household | household | household | household | household | ...       | household | household | household | household | household | household | 4  |
+
