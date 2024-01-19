@@ -28,7 +28,7 @@ Here is a simple example of a graph neural network. Let’s say we have a graph 
     - the edge between **nodes 1** and **2** could have a feature vector of ``[0, 1]``, and
     - the edge between **nodes 2** and **3** could have a feature vector of [1, 0].
 
-## GradABM_ESR inputs:
+## Model inputs:
 
 The graph inputs are written using ``cli/cli_input.py`` using the outputs from ``cli/cli_diary.py``, in the format as:
 
