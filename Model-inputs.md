@@ -1,36 +1,27 @@
 # GradABM_ESR inputs
 
-## Introduction
+Before running the model **GradABM_ESR**, we need to create the inputs from the synthetic population (e.g., the population can be created from [Syspop](https://github.com/jzanetti/Syspop/tree/main)). The inputs can be written using two scripts:
 
-To create a graph neural network, we would need a graph as input. A graph is a collection of **nodes** and **edges** that connect them. 
-- **Node**: The nodes represent the entities, and
-- **Edge**: The edges represent the relationships between nodes.
+- ``cli/cli_diary.py``: Creating people's movement (diary) records
+- ``cli/cli_input.py``: Based on the people's diary, creating the input for **GradABM_ESR**.
 
-For example, in a social network, the nodes could represent individuals, and the edges could represent the relationships (e.g., friendships) between individual people.
+## 1. cli_diary.py
 
-Here is a simple example of a graph neural network. Let’s say we have a graph of 5 nodes and 6 edges, as shown below:
+## 2. cli_input.py
 
-```
-    1
-   / \
-  2 - 3
- / \ / \
-4 - 5   6
-```
+### 2.1: Agents output:
+The script mainly will rewrite the ID of individual people based on the number of rows. For example, the output would look like:
 
-- Each node has a feature vector associated with it, which represents its attributes. For example, 
+| id      | area   | ...| gender | ethnicity | vaccine |
+| ------- | ------ | --- | ------ | --------- | ------- |
+| 0       | 146100 | ...   | female | European  | yes     |
+| ...     | ...    | ... | ...    | ...       | ...     |
+| 526334  | 166400 | ...  | male   | European  | yes     |
+| 526335  | 166400 | ... | female | European  | yes     |
 
-    - **node 1** could have a feature vector of ``[1, 0, 0]``, 
-    - **node 2** could have ``[0, 1, 0]``, and so on. 
+### 2.2: Interaction output:
 
-- The edges also have feature vectors associated with them, which represent their attributes. [For example, 
-
-    - the edge between **nodes 1** and **2** could have a feature vector of ``[0, 1]``, and
-    - the edge between **nodes 2** and **3** could have a feature vector of [1, 0].
-
-## Model inputs:
-
-The graph inputs are written using ``cli/cli_input.py`` using the outputs from ``cli/cli_diary.py``, in the format as:
+This interaction illustrates the collaborative space where one agent engages with another. The identifiers, denoted as ``id_x`` and ``id_y``, correspond to the respective IDs of the above agents.
 
 |   id_x  |   id_y  |  spec  | group |
 |---------|---------|----------|----------|
