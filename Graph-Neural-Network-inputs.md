@@ -30,15 +30,15 @@ Here is a simple example of a graph neural network. Let’s say we have a graph 
 
 ## GNN inputs:
 
-The graph inputs are written in the format as:
+The graph inputs are written using ``cli/cli_input.py`` using the outputs from ``cli/cli_diary.py``, in the format as:
 
-|   id_x  |   id_y  |  spec_x  |
-|---------|---------|----------|
-|  167944 |  166708 |    0     |
-|  166709 |  166708 |    0     |
-|  165922 |  166708 |    0     |
-|  167945 |  166708 |    0     |
+|   id_x  |   id_y  |  spec  | group |
+|---------|---------|----------|----------|
+|  167944 |  166708 |    0     |112303_2|
+|  166709 |  166708 |    0     |car_1230|
+|  165922 |  166708 |    0     |supermarket_13|
+|  167945 |  166708 |    0     |423432_13|
 
-where ``id_x`` and ``id_y`` represent the nodes interact with each other, and ``spec_x`` represents the venue (as an ID) where the interaction happens. The lookup table for ``spec_x`` can be found in ``LOC_INDEX`` in ``input/__init__.py``.
+where ``id_x`` and ``id_y`` represent the nodes interact with each other, and ``spec`` represents the venue type (as an ID) where the interaction happens. The lookup table for ``spec`` can be found in ``LOC_INDEX`` in ``input/__init__.py``. Corresponding to ``spec``, ``group`` represents the actual venue where the interaction happens.
 
-
+> Please be aware that for each individual (from ``cli_diary.py``), certain venue types, such as "supermarket" or "restaurant," may have multiple values associated with them (e.g., the individual may have the five nearest supermarkets). In such cases, "cli_input.py" will randomly choose one value from the available options.
