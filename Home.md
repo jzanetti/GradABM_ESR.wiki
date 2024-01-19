@@ -4,4 +4,4 @@ Welcome to the GradABM_ESR wiki!
 
 [Synthetic diary](https://github.com/jzanetti/GradABM_ESR/wiki/Synthetic-diary)
 
-[Writing out inputs for GradABM_ESR](https://github.com/jzanetti/GradABM_ESR/wiki/GradABM_ESR-inputs)
+[Writing out inputs for GradABM_ESR](https://github.com/jzanetti/GradABM_ESR/wiki/Model-inputs)
