@@ -1,6 +1,10 @@
 # Synthetic diary
 
-The **Synthetic Diary** section describes the movement of agents, particularly their interactions within shared spaces at various times. Given the absence of extensive research in this area, the diary for each agent is constructed using intuitive reasoning. The configuration file for the diary can be found at ``process/diary/__init__.py``. For instance:
+The **Synthetic Diary** section describes the movement of agents, particularly their interactions within shared spaces at various times. The script used to create the diary is located in ``cli/cli_diary.py``.
+
+## Configuration of synthetic diary
+
+Given the absence of extensive research in this area, the diary for each agent is constructed using intuitive reasoning. The configuration file for the diary can be found at ``process/diary/__init__.py``. For instance:
 
 ```
 DIARY_CFG = {
@@ -29,3 +33,5 @@ The configuration keys represent different types of agents (e.g., ``worker``, ``
 
 - ``weight``: This argument influences the likelihood of an agent engaging in the activity. It’s a relative value, meaning it’s used to determine the probability of an activity when an agent has multiple possible activities at the same time.
 - ``time_ranges``: This represents the time window for the activity to occur. For instance, ``(7, 11)`` implies that the agent may engage in the activity between +7:00 and +11:00 of the day.
+
+## Output:
