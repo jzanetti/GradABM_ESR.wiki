@@ -9,3 +9,5 @@ Welcome to the GradABM_ESR wiki!
 **Step 2: Modelling:**
 
 - [Step 2.1 Prepare inputs](https://github.com/jzanetti/GradABM_ESR/wiki/Modelling:-prepare-inputs)
+
+- [Step 2.2 Initialize model](https://github.com/jzanetti/GradABM_ESR/wiki/Modelling:-initialize-ABM)
