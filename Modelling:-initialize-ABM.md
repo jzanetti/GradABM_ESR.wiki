@@ -19,3 +19,5 @@ The ABM must be initialized using the provided parameters, which contain:
     - **initial_infected_ids**: any initial infected agents at t=0
     
     - **use_random_infection**: if use random infection in the prediction
+
+The above information will be included as part of the GNN model that we will use as part of the model initialization.
