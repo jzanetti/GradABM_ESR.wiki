@@ -1,5 +1,11 @@
 # Modelling: initialize ABM
 
+The model initialization mainly includes three components:
+
+- GNN initialization
+- Parameter model initialization
+- Loss function initialization
+
 ## 1. Initializing GNN
 
 The ABM must be initialized using the provided parameters, which contain:
@@ -37,6 +43,25 @@ The parameter model will be created based on the learnable parameters including:
 - infection_gamma_shape
 - infection_gamma_scale
 - infection_gamma_scaling_factor
+
+The output from this initialization looks like:
+
+```
+TemporalNN(
+  (temporal_model): LSTM(1, 240, num_layers=30, batch_first=True, bidirectional=True)
+  (fc): Sequential(
+    (0): Linear(in_features=480, out_features=240, bias=True)
+    (1): ReLU()
+    (2): Linear(in_features=240, out_features=120, bias=True)
+    (3): ReLU()
+    (4): Linear(in_features=120, out_features=60, bias=True)
+    (5): ReLU()
+    (6): Linear(in_features=60, out_features=6, bias=True)
+  )
+  (sigmod): Sigmoid()
+)
+```
+
 
 ## 3. Initializing loss function
 
