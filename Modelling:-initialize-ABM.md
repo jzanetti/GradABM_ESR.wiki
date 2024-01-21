@@ -37,6 +37,29 @@ The parameter model will be created based on the learnable parameters including:
 - infection_gamma_shape
 - infection_gamma_scale
 - infection_gamma_scaling_factor
+
+## 3. Initializing loss function
+
+The loss function must be defined as part of the initialization process. The output of loss function initialization from this process looks like:
+
+```
+'loss_func': MeanSquaredError()
+'opt': SGD (
+    Parameter Group 0
+    dampening: 0
+    differentiable: False
+    foreach: None
+    initial_lr: 0.1
+    lr: 0.1
+    maximize: False
+    momentum: 0
+    nesterov: False
+    weight_decay: 0
+)
+'loss_weight': tensor([[[1.],  [1.], [1.], ... [1.], [1.], [1.]]], device='cuda:0')
+'lr_scheduler': <torch.optim.lr_scheduler.StepLR object at 0x7f6c0276e090>
+'loss_func_scaler': None
+```
   
 
 
