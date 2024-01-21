@@ -1,5 +1,7 @@
 # Modelling: initialize ABM
 
+## 1. Initializing GNN
+
 The ABM must be initialized using the provided parameters, which contain:
 
 - **all_agents**: the agents to be used (from the model inputs, see [here](https://github.com/jzanetti/GradABM_ESR/wiki/Model-inputs#21-agents-output)),
@@ -21,3 +23,20 @@ The ABM must be initialized using the provided parameters, which contain:
     - **use_random_infection**: if use random infection in the prediction
 
 The above information will be included as part of the GNN model that we will use as part of the model initialization.
+
+## 2. Initializing parameter model
+The parameter model will be created based on the learnable parameters including:
+
+- vaccine_efficiency_spread
+- vaccine_efficiency_symptom
+- contact_tracing_coverage
+- initial_infected_percentage
+- random_infected_percentgae
+- exposed_to_infected_time
+- infected_to_recovered_or_death_time
+- infection_gamma_shape
+- infection_gamma_scale
+- infection_gamma_scaling_factor
+  
+
+
