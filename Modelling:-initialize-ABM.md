@@ -10,7 +10,7 @@ The model initialization mainly includes three components:
 
 The ABM must be initialized using the provided parameters, which contain:
 
-- **all_agents**: the agents to be used (from the model inputs, see [here](https://github.com/jzanetti/GradABM_ESR/wiki/Model-inputs#21-agents-output)),
+- **all_agents**: the agents to be used (from the model inputs, see [here](https://github.com/jzanetti/GradABM_ESR/wiki/Model-inputs#21-agents-output)). All the agents information (e.g., id, age, gender, ethnicity, vaccine and area), and the total number of agents will be stored as part of the model
 
 - **all_interactions**: the interactions to be used (from the model inputs, see [here](https://github.com/jzanetti/GradABM_ESR/wiki/Model-inputs#22-interaction-output)),
 
