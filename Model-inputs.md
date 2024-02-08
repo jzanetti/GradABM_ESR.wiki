@@ -1,5 +1,12 @@
 # GradABM_ESR inputs
 
+Contents:
+
+* [Raw input](https://github.com/jzanetti/GradABM_ESR/wiki/Model-inputs#1-raw-input-for-gradabm_esr)
+* [Processed input for GradABM_ESR](https://github.com/jzanetti/GradABM_ESR/wiki/Model-inputs#2-processed-input-for-gradabm_esr)
+* [Input configuration](https://github.com/jzanetti/GradABM_ESR/wiki/Model-inputs#3-input-configuration)
+
+
 ## 1. Raw input for GradABM_ESR:
 There are four types of data that we need for running **GradABM_ESR**:
 
