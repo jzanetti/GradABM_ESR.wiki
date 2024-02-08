@@ -2,9 +2,9 @@ Welcome to the GradABM_ESR wiki!
 
 [Introduction](https://github.com/jzanetti/GradABM_ESR/wiki/Introduction)
 
-**Step 1: Processing synthetic population:**
+**Step 1: Model inputs:**
 
-- [Step 1.1 Creating synthetic agents/movements](https://github.com/jzanetti/GradABM_ESR/wiki/Model-inputs)
+- [Step 1.1 Model inputs](https://github.com/jzanetti/GradABM_ESR/wiki/Model-inputs)
 
 **Step 2: Modelling:**
 
