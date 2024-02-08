@@ -1,5 +1,6 @@
 # GradABM_ESR inputs
 
+## 1. Raw input for GradABM_ESR:
 There are four types of data that we need for running **GradABM_ESR**:
 
 - Synthetic population
@@ -7,7 +8,7 @@ There are four types of data that we need for running **GradABM_ESR**:
 - Training target (optional)
 - Geography ancillary data (optional)
 
-## Synthetic population
+### 1.1 Synthetic population
 
 Synthetic population is the dataset contains the basic information of each agent over an area. It can be created from [Syspop](https://github.com/jzanetti/Syspop/tree/main), and the data looks like:
 
@@ -21,7 +22,7 @@ Synthetic population is the dataset contains the basic information of each agent
 
 The base synthetic population usually contains attributes include: ``id``, ``area``, ``age``, ``gender``, ``ethnicity``, ``household``, ``social_economics``, ``area_work``, ``travel_mode_work``, ``company``, ``public_transport_trip``, ``school``, ``primary_hospital``, ``secondary_hospital``, ``supermarket``, ``restauraunt``, ``pharmacy``.
 
-## Diary for the synthetic population
+### 1.2 Diary for the synthetic population
 
 The diary data is also created by [Syspop](https://github.com/jzanetti/Syspop/tree/main), and the data looks like:
 
@@ -38,7 +39,7 @@ The diary data is also created by [Syspop](https://github.com/jzanetti/Syspop/tr
 
 Where each row represents one agent, and each column (except the column ``id``) represents the location of the agent at a particular hour.
 
-## Training target (optional)
+### 1.3 Training target (optional)
 
 The target data is only required if we want to train the model. The target dataset is usually the number of infected cases for a particular area over a period. Currently it only supports weekly data but more can be added in the future if there is a request. The data looks like 
 
@@ -53,7 +54,7 @@ The target data is only required if we want to train the model. The target datas
 
 As above, if there is no data available, we can just fill the data with ``NaN`` or ``None``.
 
-## Geography ancillary  data (optional)
+### 1.4 Geography ancillary  data (optional)
 Ancillary geographical data becomes essential when extracting specific regions from the base synthetic population or the target dataset. This additional information is particularly valuable when the area types in the target data do not align with those in the synthetic population, necessitating a bridging link provided by geography ancillary data.
 
 Using New Zealand as an illustrative example, consider a scenario where the target dataset categorizes areas as ``HDB region``, while the synthetic population uses the classification ``sa2`` for regions. In such cases, geography ancillary data plays a crucial role in establishing a connection between ``sa2`` and ``HDB``. This link enables the precise selection of agents residing exclusively in the specified areas, allowing focused modelling efforts.
@@ -70,16 +71,52 @@ The data looks like:
 |  363600   |    99    | Area outside District Health Board     |
 
 
+## 2. Processed input for GradABM_ESR:
 
-The inputs can be written using two scripts:
+In order to use the above (raw) inputs in the model, we need to process them into the formats that can be easily digested. There are two main purposes for the input processing:
 
-- ``cli/cli_diary.py``: Creating people's movement (diary) records
-- ``cli/cli_input.py``: Based on the people's diary, creating the input for **GradABM_ESR**.
+- Filter raw input data (e.g., agents):
+    Selecting the agents from required areas, and adding runtime attributes (e.g., vaccination)
 
-## 2. cli_input.py
+- Subsampling the raw input data (e.g., diary):
+    The sheer volume of raw input data can be extensive, especially considering the multitude of interactions among individuals. Through the process of input subsampling, we selectively choose a specific percentage of interactions, thereby managing the data load more efficiently.
 
-### 2.1: Agents output:
-The script mainly will rewrite the ID of individual people based on the number of rows. For example, the output would look like:
+- Creating Ensembles (e.g., diary):
+    Given the random selection of a proportion of interactions from the raw inputs, we iterate through the process multiple times to generate distinct scenarios. Furthermore, considering that an individual may have various options within the same categories (e.g., an agent having multiple supermarkets in the neighbourhood), we create ensemble members by randomly selecting one of these options. This approach enhances the diversity and robustness of the model by accounting for different possible paths within the given parameters.
+
+The processed inputs are provided by ``process/input_wrapper.py``, which can be run as:
+
+```
+    input_wrapper(
+        <WORKING DIRECTORY>,
+        <SYNTHETIC POPULATION INPUT PATH>, 
+        <DIARY INPUT PATH>,
+        <INPUT CONFIGURATION FILE>, 
+        target_path=<TARGET DATA PATH>,
+        target_index_range=<TARGET DATA RANGE TO BE USED>,
+        geography_ancillary_path=<GEOGRAPHY ANCILLARY DATA PATH>,
+        dhb_list=<GEOGRAPHY/DHB SELECTION,  e.g., used in New Zealand>
+    )
+```
+
+The processed model input (with all ensembles) from ``input_wrapper`` will be stored in ``<WORKING DIRECTORY>``. For example
+
+```
+-rw-rw-r-- 1 zhangs zhangs   6429621 Feb  7 16:57 agents.parquet
+-rw-rw-r-- 1 zhangs zhangs 372872916 Feb  7 16:56 interaction_graph_cfg_member_0_0.parquet
+-rw-rw-r-- 1 zhangs zhangs 373839792 Feb  7 16:57 interaction_graph_cfg_member_0_1.parquet
+-rw-rw-r-- 1 zhangs zhangs 373276876 Feb  7 16:59 interaction_graph_cfg_member_1_0.parquet
+-rw-rw-r-- 1 zhangs zhangs 374602892 Feb  7 17:00 interaction_graph_cfg_member_1_1.parquet
+-rw-rw-r-- 1 zhangs zhangs      1384 Feb  8 14:51 target.parquet
+```
+
+In the above directory, we can see:
+- the agents, e.g., ``agents.parquet``.
+- the ensemble of interactions, e.g., ``interaction_graph_cfg_member_1_0.parquet`` etc.
+- the training target, e.g., ``target.parquet``.
+
+### 2.1 processed agents:
+The agents dataset has the filename of ``agents.parquet``, the dataset looks like:
 
 | id      | area   | ...| gender | ethnicity | vaccine |
 | ------- | ------ | --- | ------ | --------- | ------- |
@@ -90,7 +127,11 @@ The script mainly will rewrite the ID of individual people based on the number o
 
 ### 2.2: Interaction output:
 
-This interaction illustrates the collaborative space where one agent engages with another. The identifiers, denoted as ``id_x`` and ``id_y``, correspond to the respective IDs of the above agents.
+This interaction illustrates the collaborative space where one agent engages with another. 
+
+The ensemble of interactions is denoted by the filename pattern ``interaction_graph_cfg_member_<PLACE_ENS_ID>_<SELECTION_ENS_ID>.parquet``, with ``<PLACE_ENS_ID>`` representing diverse potential interaction spaces (e.g., various supermarkets or restaurants), and ``<SELECTION_ENS_ID>`` signifying the randomly chosen proportion of interactions.
+
+The interaction dataset looks like
 
 |   id_x  |   id_y  |  spec  | group |
 |---------|---------|----------|----------|
@@ -99,8 +140,56 @@ This interaction illustrates the collaborative space where one agent engages wit
 |  165922 |  166708 |    0     |supermarket_13|
 |  167945 |  166708 |    0     |423432_13|
 
-where ``id_x`` and ``id_y`` represent the nodes interact with each other, and ``spec`` represents the venue type (as an ID) where the interaction happens. The lookup table for ``spec`` can be found in ``LOC_INDEX`` in ``input/__init__.py``. Corresponding to ``spec``, ``group`` represents the actual venue where the interaction happens.
+where ``id_x`` and ``id_y`` represent the nodes interact with each other (they correspond to the ID in ``agents.parquet``), and ``spec`` represents the venue type (as an ID) where the interaction happens. The lookup table for ``spec`` can be found in ``LOC_INDEX`` in ``input/__init__.py``. Corresponding to ``spec``, ``group`` represents the actual venue where the interaction happens.
 
-> Please be aware that for each individual (from ``cli_diary.py``), certain venue types, such as "supermarket" or "restaurant," may have multiple values associated with them (e.g., the individual may have the five nearest supermarkets). In such cases, "cli_input.py" will randomly choose one value from the available options.
+### 2.3 Target dataset:
+The target dataset is used if we need to train the model, the dataset looks like:
 
-Note that the above is not the inputs for a graph neural network.
+|  target  |
+|:--------:|
+|   5.0    |
+|   17.0   |
+|   15.0   |
+| ...      |
+|  103.0   |
+|  106.0   |
+
+## 3. Input configuration
+
+The input configuration looks like below:
+
+```
+ensemble:
+  venue: 2  # for example, agents have options to go to different supermarkets, each ensemble will take one supermarket
+  interaction: 2
+
+interaction_ratio:
+  household: 0.5 # 0.15
+  supermarket: 0.03 # 0.01
+  company: 0.1 # 0.05
+  school: 0.1 # 0.03
+  travel: 0.75 # 0.3
+  restaurant: 0.03 # 0.01
+  pharmacy: 0.5
+
+runtime_attributes:
+  vaccine:
+    European: 0.75
+    Maori: 0.47
+    Pacific: 0.6
+    Asian: 0.89
+    MELAA: 0.75
+```
+
+
+The parameter ``<ensemble>`` governs the quantity of ensembles, with ``<venue>`` determining the frequency of random selections within a category (e.g., selecting one supermarket randomly from all available supermarkets). ``<interaction>`` indicates the frequency of random selections of interaction proportions, configured through paramater ``<interaction_ratio>``.
+
+Furthermore, ``<runtime_attributes>`` dictates the additional attributes we wish to incorporate onto the raw agent input.
+
+
+
+
+
+
+
+
