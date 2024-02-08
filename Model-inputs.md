@@ -1,6 +1,45 @@
 # GradABM_ESR inputs
 
-Before running the model **GradABM_ESR**, we need to create the inputs from the synthetic population (e.g., the population can be created from [Syspop](https://github.com/jzanetti/Syspop/tree/main)). The inputs can be written using two scripts:
+There are four types of data that we need for running **GradABM_ESR**:
+
+- Synthetic population
+- Diary for the synthetic population
+- Training target (optional)
+- Geography data (optional)
+
+## Synthetic population
+
+Synthetic population is the dataset contains the basic information of each agent over an area. It can be created from [Syspop](https://github.com/jzanetti/Syspop/tree/main), and the data looks like:
+
+|      id     |  area  | age | gender |   ...   |   secondary_hospital    |             supermarket             |                  restauraunt                   |         pharmacy         |
+|:-----------:|:------:|:---:|:------:|:-------:|:-----------------------:|:------------------------------------:|:-----------------------------------------------:|:------------------------:|
+|      0      | 110400 |  0  |  male  |   ...   | 111300_hospital_13_0   | supermarket_268,supermarket_267      | restaurant_3058,restaurant_1098,restaurant_109... | pharmacy_205,pharmacy_44 |
+|      1      | 110400 |  0  | female |   ...   | 111300_hospital_13_0   | supermarket_268,supermarket_267      | restaurant_3058,restaurant_1098,restaurant_109... | pharmacy_205,pharmacy_44 |
+|      3      | 110400 |  0  |  male  |   ...   | 111300_hospital_13_0   | supermarket_268,supermarket_267      | restaurant_3058,restaurant_1098,restaurant_109... | pharmacy_205,pharmacy_44 |
+|      4      | 110400 |  0  | female |   ...   | 111300_hospital_13_0   | supermarket_268,supermarket_267      | restaurant_3058,restaurant_1098,restaurant_109... | pharmacy_205,pharmacy_44 |
+|   1603016   | 166400 | 96  |  male  |   ...   | 166100_hospital_32_0   | supermarket_197,supermarket_183      | restaurant_215,restaurant_2899,restaurant_2056... | pharmacy_552,pharmacy_534 |
+
+The base synthetic population usually contains attributes include: ``id``, ``area``, ``age``, ``gender``, ``ethnicity``, ``household``, ``social_economics``, ``area_work``, ``travel_mode_work``, ``company``, ``public_transport_trip``, ``school``, ``primary_hospital``, ``secondary_hospital``, ``supermarket``, ``restauraunt``, ``pharmacy``.
+
+## Diary for the synthetic population
+
+The diary data is also created by [Syspop](https://github.com/jzanetti/Syspop/tree/main), and the data looks like:
+
+|         0         |         1         |         2         |         3         |         4         |         5         |         6         |  ...  |         18        |         19        |         20        |         21        |        22         |         23        |    id   |
+|:-----------------:|:-----------------:|:-----------------:|:-----------------:|:-----------------:|:-----------------:|:-----------------:|:-----:|:-----------------:|:-----------------:|:-----------------:|:-----------------:|:------------------:|:-----------------:|:-------:|
+|     household     |     household     |     household     |     household     |     household     |    restaurant     |     household     |  ...  |     household     |    supermarket    |     household     |    supermarket    |     household     |     household     |    0    |
+|     household     |     household     |     household     |     household     |     household     |     household     |     household     |  ...  |    restaurant     |    supermarket    |     household     |     household     |    restaurant     |     household     |    1    |
+|     household     |     household     |     household     |     household     |     household     |     household     |    restaurant     |  ...  |     household     |     household     |     household     |     household     |     household     |    restaurant     |    2    |
+|     household     |     household     |     household     |     household     |     household     |     household     |     household     |  ...  |     household     |     household     |     household     |    supermarket    |     household     |     household     |    3    |
+|     household     |     household     |     household     |     household     |     household     |     household     |     household     |  ...  |     household     |     household     |    supermarket    |     household     |     household     |     household     |    4    |
+|        ...        |        ...        |        ...        |        ...        |        ...        |        ...        |        ...        |  ...  |        ...        |        ...        |        ...        |        ...        |        ...         |        ...        |  ...  |
+|     household     |     household     |     household     |     household     |     household     |     household     |     household     |  ...  |    supermarket    |     household     |     household     |     household     |     household     |     household     | 1603016 |
+
+
+Where each row represents one agent, and each column (except the column ``id``) represents the location of the agent at a particular hour.
+
+
+The inputs can be written using two scripts:
 
 - ``cli/cli_diary.py``: Creating people's movement (diary) records
 - ``cli/cli_input.py``: Based on the people's diary, creating the input for **GradABM_ESR**.
