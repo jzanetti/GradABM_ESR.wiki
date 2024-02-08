@@ -5,7 +5,7 @@ There are four types of data that we need for running **GradABM_ESR**:
 - Synthetic population
 - Diary for the synthetic population
 - Training target (optional)
-- Geography data (optional)
+- Geography ancillary data (optional)
 
 ## Synthetic population
 
@@ -38,60 +38,43 @@ The diary data is also created by [Syspop](https://github.com/jzanetti/Syspop/tr
 
 Where each row represents one agent, and each column (except the column ``id``) represents the location of the agent at a particular hour.
 
+## Training target (optional)
+
+The target data is only required if we want to train the model. The target dataset is usually the number of infected cases for a particular area over a period. Currently it only supports weekly data but more can be added in the future if there is a request. The data looks like 
+
+|        Region         | Week_11 | Week_13 | Week_15 | Week_16 | Week_17 | Week_18 | Week_19 | Week_20 | Week_21 | Week_22 | ... | Week_40 | Week_41 | Week_42 | Week_43 | Week_44 | Week_45 | Week_46 | Week_47 | Week_48 | Week_49 | Week_50 |
+|:---------------------:|:-------:|:-------:|:-------:|:-------:|:-------:|:-------:|:-------:|:-------:|:-------:|:-------:|:---:|:-------:|:-------:|:-------:|:-------:|:-------:|:-------:|:-------:|:-------:|:-------:|:-------:|:-------:|
+|      Waitemata       |   1.0   |    2    |   3.0   |   0.0   |   4.0   |   6.0   |    6    |    6    |    5    |    4    | ... |    18   |    6    |    17   |    7    |    4    |    8    |    5    |    3    |    5    |    4    |    1    |
+|  Counties Manukau     |   0.0   |    0    |   0.0   |   0.0   |   0.0   |   1.0   |    2    |    2    |    1    |    3    | ... |    38   |    53   |    36   |    25   |    14   |    28   |    13   |    12   |    9    |    4    |    5    |
+|       Waikato         |   0.0   |    0    |   0.0   |   0.0   |   0.0   |   0.0   |    1    |    0    |    0    |    0    | ... |    3    |    1    |    8    |    0    |    0    |    0    |    1    |    0    |    0    |    0    |    0    |
+|    Bay of Plenty      |   0.0   |    0    |   0.0   |   2.0   |   0.0   |   3.0   |    2    |    1    |    1    |    0    | ... |    1    |    1    |    0    |    1    |    1    |    0    |    0    |    1    |    0    |    1    |    0    |
+|      Canterbury       |  11.0   |    4    |   0.0   |   0.0   |   0.0   |   0.0   |    0    |    0    |    0    |    0    | ... |    1    |    0    |    0    |    0    |    0    |    0    |    0    |    0    |    0    |    0    |    0    |
+|      Hutt Valley      |  NaN    |  None   |  NaN    |  NaN    |  NaN    |  NaN    |  None   |  None   |    2    |    1    | ... |    0    |    0    |    0    |    0    |    0    |    0    |    0    |    0    |    0    |    0    |  NaN    |
+
+As above, if there is no data available, we can just fill the data with ``NaN`` or ``None``.
+
+## Geography ancillary  data (optional)
+Ancillary geographical data becomes essential when extracting specific regions from the base synthetic population or the target dataset. This additional information is particularly valuable when the area types in the target data do not align with those in the synthetic population, necessitating a bridging link provided by geography ancillary data.
+
+Using New Zealand as an illustrative example, consider a scenario where the target dataset categorizes areas as ``HDB region``, while the synthetic population uses the classification ``sa2`` for regions. In such cases, geography ancillary data plays a crucial role in establishing a connection between ``sa2`` and ``HDB``. This link enables the precise selection of agents residing exclusively in the specified areas, allowing focused modelling efforts.
+
+The data looks like:
+
+|    SA2    | DHB_code |                DHB_name                |
+|:---------:|:--------:|:--------------------------------------:|
+|  100100   |     1    |                Northland                |
+|  100200   |     1    |                Northland                |
+|  100500   |     1    |                Northland                |
+|   ...     |   ...    |                  ...                     |
+|  363500   |    99    | Area outside District Health Board     |
+|  363600   |    99    | Area outside District Health Board     |
+
+
 
 The inputs can be written using two scripts:
 
 - ``cli/cli_diary.py``: Creating people's movement (diary) records
 - ``cli/cli_input.py``: Based on the people's diary, creating the input for **GradABM_ESR**.
-
-## 1. cli_diary.py
-
-The **Synthetic Diary** section describes the movement of agents, particularly their interactions within shared spaces at various times. The script used to create the diary is located in ``cli/cli_diary.py``.
-
-### 1.1 Configuration of synthetic diary
-
-Given the absence of extensive research in this area, the diary for each agent is constructed using intuitive reasoning. The configuration file for the diary can be found at ``process/diary/__init__.py``. For instance:
-
-```
-DIARY_CFG = {
-    "worker": {
-        "household": {"weight": 0.25, "time_ranges": [(0, 8), (15, 24)]},
-        "travel": {"weight": 0.15, "time_ranges": [(7, 9), (16, 19)]},
-        "company": {"weight": 0.4, "time_ranges": [(9, 17)]},
-        "supermarket": {"weight": 0.1, "time_ranges": [(8, 9), (17, 20)]},
-        "restaurant": {"weight": 0.1, "time_ranges": [(7, 8), (18, 20)]},
-    },
-    "student": {
-        "household": {"weight": 0.3, "time_ranges": [(0, 8), (15, 24)]},
-        "school": {"weight": 0.5, "time_ranges": [(9, 15)]},
-        "supermarket": {"weight": 0.1, "time_ranges": [(8, 9), (17, 20)]},
-        "restaurant": {"weight": 0.1, "time_ranges": [(7, 8), (18, 20)]},
-    },
-    "default": {
-        "household": {"weight": 0.6, "time_ranges": [(0, 24)]},
-        "supermarket": {"weight": 0.2, "time_ranges": [(8, 9), (17, 20)]},
-        "restaurant": {"weight": 0.2, "time_ranges": [(7, 8), (18, 20)]},
-    },
-}
-```
-
-The configuration keys represent different types of agents (e.g., ``worker``, ``student``, etc.), and the corresponding values denote the types of activities (i.e., where the agent might spend time during a day). Each activity is primarily controlled by two arguments:
-
-- ``weight``: This argument influences the likelihood of an agent engaging in the activity. It’s a relative value, meaning it’s used to determine the probability of an activity when an agent has multiple possible activities at the same time.
-- ``time_ranges``: This represents the time window for the activity to occur. For instance, ``(7, 11)`` implies that the agent may engage in the activity between +7:00 and +11:00 of the day.
-
-### 1.2 Output:
-
-The output columns include the ``id`` representing the individual and their respective locations for each hour within the time span from T+0 to T+24. Here's an illustrative example:
-
-|  id |  0 | 1  | 2 | ... | 23 |
-| ----| ---|--- |---| ----| ---|
-|0|household|household|supermarket|...|household|
-|1|supermarket|household|restauraut|...|company|
-| ...| ...|... |...| ...| ...|
-|100|supermarket|household|travel|...|household|
-
-
 
 ## 2. cli_input.py
 
