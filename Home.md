@@ -2,12 +2,7 @@ Welcome to the GradABM_ESR wiki!
 
 [Introduction](https://github.com/jzanetti/GradABM_ESR/wiki/Introduction)
 
-**Step 1: Model inputs:**
+- [Step 1: Collecting raw inputs](https://github.com/jzanetti/GradABM_ESR/wiki/raw_input)
 
-- [Step 1.1 Model inputs](https://github.com/jzanetti/GradABM_ESR/wiki/Model-inputs)
+- [Step 2: Inputs preprocessing](https://github.com/jzanetti/GradABM_ESR/wiki/Model-inputs)
 
-**Step 2: Modelling:**
-
-- [Step 2.1 Prepare inputs](https://github.com/jzanetti/GradABM_ESR/wiki/Modelling:-prepare-inputs)
-
-- [Step 2.2 Initialize model](https://github.com/jzanetti/GradABM_ESR/wiki/Modelling:-initialize-ABM)
